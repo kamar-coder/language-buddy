@@ -19,6 +19,7 @@ jobs:
           echo "Building from: $ZIP_FILE"
           mkdir -p build_src
           unzip -o "$ZIP_FILE" -d build_src
+          sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }; mavenCentral()|g' build_src/settings.gradle
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
